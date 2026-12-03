@@ -237,9 +237,11 @@ footer .inner {
     <a class="topbar-acervo" href="#acervo">Acervo</a>
     <button class="toggle" id="menuToggle" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav class="menu" id="menu" aria-label="Navegação principal">
-      <a href="#acervo" class="nav-inscricao">Acervo de materiais</a>
+      <a href="#acervo" class="nav-inscricao">Acervo</a>
+      <a href="fotos.html" class="nav-fotos">Fotos</a>
+      <a href="https://drive.google.com/drive/folders/1ObaJmPicl-ZH7uSzS3S2mAwXQlM6AKw2" class="nav-certificados" target="_blank" rel="noopener noreferrer">Certificados</a>
       <a href="#desafio">01. O Desafio</a>
-      <a href="#faces">02. Adaptação e Mitigação</a>
+      <a href="#faces">02. Adaptação</a>
       <a href="#goiania">03. E Goiânia?</a>
       <a href="#programacao">04. Programação</a>
       <a href="#convidados">05. Participantes</a>
@@ -287,6 +289,28 @@ footer .inner {
         <p>ESA–OAB/GO · R. 101, 123 – Setor Sul, Goiânia/GO</p>
       </div>
     </div>
+    <nav class="pos-evento" aria-label="Materiais do evento">
+      <a class="pos-evento-item pos-fotos" href="fotos.html">
+        <span class="label">Fotos do simpósio</span>
+        <strong>391 fotos</strong>
+        <span class="pos-evento-seta">Abrir a galeria →</span>
+      </a>
+      <a class="pos-evento-item pos-certificados" href="https://drive.google.com/drive/folders/1ObaJmPicl-ZH7uSzS3S2mAwXQlM6AKw2" target="_blank" rel="noopener noreferrer">
+        <span class="label">Certificados</span>
+        <strong>Procure seu nome</strong>
+        <span class="pos-evento-seta">Ver certificados no Drive ↗</span>
+      </a>
+      <a class="pos-evento-item pos-acervo" href="#acervo">
+        <span class="label">Acervo</span>
+        <strong>43 materiais</strong>
+        <span class="pos-evento-seta">Ver tudo ↓</span>
+      </a>
+      <a class="pos-evento-item pos-relatorio" href="materiais/2026/relatorio-para-discussao-2026.pdf" target="_blank" rel="noopener noreferrer">
+        <span class="label">Relatório 2026</span>
+        <strong>PDF · 40 páginas</strong>
+        <span class="pos-evento-seta">Abrir ↗</span>
+      </a>
+    </nav>
         <figure class="hero-photo">
       <img src="assets/img/hero-calor-pexels.jpg" alt="A cidade que já sente o novo clima — calor extremo e horizonte urbano" loading="eager">
       <figcaption>A cidade que já sente o novo clima · Foto: <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a></figcaption>
@@ -883,10 +907,36 @@ footer .inner {
         <h2>Acervo.</h2>
       </div>
     </div>
+    <a class="acervo-fotos" href="fotos.html" aria-label="Abrir a galeria com 391 fotos do simpósio">
+      <div class="acervo-fotos-mosaico" aria-hidden="true">
+        <img src="materiais/2026/fotos/d1/_MG_1366-800.webp" alt="" loading="lazy">
+        <img src="materiais/2026/fotos/d1/_MG_1450-800.webp" alt="" loading="lazy">
+        <img src="materiais/2026/fotos/d2/_MG_1864-800.webp" alt="" loading="lazy">
+        <img src="materiais/2026/fotos/d2/_MG_2248-800.webp" alt="" loading="lazy">
+      </div>
+      <div class="acervo-fotos-texto">
+        <span class="label">Registro fotográfico</span>
+        <strong>Fotos do simpósio</strong>
+        <span>391 fotos · Dia 1 e Dia 2</span>
+        <span class="acervo-fotos-cta">Abrir a galeria →</span>
+      </div>
+    </a>
     <div class="acervo-topo">
-      <p class="acervo-intro">Resumos, transcrições, slides e gravações do simpósio, organizados por edição e sessão.</p>
+      <p class="acervo-intro">As 391 fotos, os resumos, as transcrições, os slides e as gravações do simpósio, organizados por edição e sessão.</p>
       <div class="acervo-busca">
         <input id="acervoBusca" type="search" placeholder="Buscar por título, tema ou sessão" aria-label="Buscar no acervo" autocomplete="off">
+      </div>
+    </div>
+    <div class="filtros filtros-tipo" role="group" aria-label="Navegar por tipo de material">
+      <span class="filtro-rotulo">Tipo</span>
+      <div class="filtro-chips">
+        <button class="chip" data-filtro="todos" aria-pressed="true">Todos <span class="chip-conta" data-conta-tipo="todos"></span></button>
+        <button class="chip" data-filtro="resumos" aria-pressed="false">Resumos <span class="chip-conta" data-conta-tipo="resumos"></span></button>
+        <button class="chip" data-filtro="videos" aria-pressed="false">Vídeos <span class="chip-conta" data-conta-tipo="videos"></span></button>
+        <button class="chip" data-filtro="transcricoes" aria-pressed="false">Transcrições <span class="chip-conta" data-conta-tipo="transcricoes"></span></button>
+        <button class="chip" data-filtro="apresentacoes" aria-pressed="false">Apresentações <span class="chip-conta" data-conta-tipo="apresentacoes"></span></button>
+        <button class="chip" data-filtro="relatorios" aria-pressed="false">Relatórios <span class="chip-conta" data-conta-tipo="relatorios"></span></button>
+        <button class="chip" data-filtro="artigos" aria-pressed="false">Artigos <span class="chip-conta" data-conta-tipo="artigos"></span></button>
       </div>
     </div>
     <div class="filtros filtros-edicao" role="group" aria-label="Filtrar por edição">
@@ -902,22 +952,12 @@ footer .inner {
       <select id="filtroSessaoSelect" class="filtro-select-mobile" aria-label="Filtrar por sessão"></select>
       <div class="filtro-chips" id="filtrosSessao"></div>
     </div>
-    <div class="filtros filtros-tipo" role="group" aria-label="Filtrar por tipo de material">
-      <span class="filtro-rotulo">Tipo</span>
-      <div class="filtro-chips">
-        <button class="chip" data-filtro="todos" aria-pressed="true">Todos</button>
-        <button class="chip" data-filtro="resumos" aria-pressed="false">Resumos</button>
-        <button class="chip" data-filtro="fotos" aria-pressed="false">Fotos</button>
-        <button class="chip" data-filtro="videos" aria-pressed="false">Vídeos</button>
-        <button class="chip" data-filtro="transcricoes" aria-pressed="false">Transcrições</button>
-        <button class="chip" data-filtro="apresentacoes" aria-pressed="false">Apresentações</button>
-        <button class="chip" data-filtro="relatorios" aria-pressed="false">Relatórios</button>
-        <button class="chip" data-filtro="artigos" aria-pressed="false">Artigos</button>
-      </div>
-    </div>
     <div class="acervo-resultados">
       <p class="acervo-contagem" id="acervoContagem" aria-live="polite"></p>
-      <button type="button" id="acervoLimpar" hidden>Limpar filtros</button>
+      <div class="acervo-acoes">
+        <button type="button" id="acervoExpandir">Expandir tudo</button>
+        <button type="button" id="acervoLimpar" hidden>Limpar filtros</button>
+      </div>
     </div>
     <div class="acervo-grid" id="acervoGrid">
       <noscript><p class="acervo-vazio">Ative o JavaScript do navegador para ver o acervo.</p></noscript>
@@ -945,7 +985,7 @@ footer .inner {
         </div>
         <div class="foot-meta-links">
           <p class="label" style="font-size:13px; font-weight:800;">goianiaresiliente.com</p>
-          <a class="btn-inscricao-mini" href="https://forms.gle/T5ER9YtRAucus4YP8" target="_blank" rel="noopener noreferrer">Inscrição gratuita ↗</a>
+          <a class="btn-inscricao-mini" href="https://drive.google.com/drive/folders/1ObaJmPicl-ZH7uSzS3S2mAwXQlM6AKw2" target="_blank" rel="noopener noreferrer">Ver certificados ↗</a>
         </div>
       </div>
     </div>
