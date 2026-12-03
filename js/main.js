@@ -17,15 +17,26 @@
      ------------------------------------------------------------------ */
   var toggle = document.getElementById("menuToggle");
   var menu = document.getElementById("menu");
+  var atalhoAcervo = document.querySelector(".topbar-acervo");
+
+  function fecharMenu(devolverFoco) {
+    menu.classList.remove("open");
+    toggle.setAttribute("aria-expanded", "false");
+    if (devolverFoco) toggle.focus();
+  }
+
   toggle.addEventListener("click", function () {
     var aberto = menu.classList.toggle("open");
     toggle.setAttribute("aria-expanded", aberto ? "true" : "false");
   });
   menu.addEventListener("click", function (e) {
-    if (e.target.tagName === "A") {
-      menu.classList.remove("open");
-      toggle.setAttribute("aria-expanded", "false");
-    }
+    if (e.target.tagName === "A") fecharMenu(false);
+  });
+  if (atalhoAcervo) {
+    atalhoAcervo.addEventListener("click", function () { fecharMenu(false); });
+  }
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && menu.classList.contains("open")) fecharMenu(true);
   });
 
   var tabs = document.querySelectorAll(".tab");
@@ -454,18 +465,44 @@
   var gridAcervo = document.getElementById("acervoGrid");
   if (gridAcervo) {
     var grupoAtual = null;
+    var diaAtual = null;
     var linhaAtual = null;
     itensAcervo.forEach(function (item) {
       var url = linkSeguro(item.link);
       var s = item.sessao && sessoes[item.sessao];
       var grupo = s ? s.id : "edicao-" + item.edicao;
       if (grupo !== grupoAtual) {
-        var tituloGrupo = s
-          ? (s.edicao === "2024" ? "1ª edição · 2024" : s.dia) + " · " + rotuloCurtoSessao(s)
+        var tituloGrupo = s ? rotuloCurtoSessao(s) : "Materiais gerais";
+        var rotuloDia = s
+          ? (s.edicao === "2024" ? "Edição 2024" :
+             (String(s.dia).indexOf("Dia 1") === 0 ? "Dia 1 · 25 de novembro" : "Dia 2 · 26 de novembro"))
           : "Edição " + item.edicao;
-        var blocoGrupo = el("section", "acervo-bloco");
+        if (rotuloDia !== diaAtual) {
+          gridAcervo.appendChild(el("div", "acervo-dia-divisor", rotuloDia));
+          diaAtual = rotuloDia;
+        }
+        var blocoGrupo = el("details", "acervo-bloco");
         blocoGrupo.setAttribute("data-grupo", grupo);
-        blocoGrupo.appendChild(el("h3", "acervo-grupo", tituloGrupo));
+        var resumoGrupo = el("summary", "acervo-grupo");
+        if (s) resumoGrupo.setAttribute("title", s.titulo);
+        resumoGrupo.appendChild(el("span", "acervo-grupo-nome", tituloGrupo));
+        var metaGrupo = el("span", "acervo-grupo-meta");
+        metaGrupo.appendChild(el("b", null, "0"));
+        metaGrupo.appendChild(el("span", "acervo-grupo-unidade", " materiais"));
+        resumoGrupo.appendChild(metaGrupo);
+        var setaGrupo = el("span", "acervo-seta");
+        setaGrupo.setAttribute("aria-hidden", "true");
+        resumoGrupo.appendChild(setaGrupo);
+        blocoGrupo.appendChild(resumoGrupo);
+        blocoGrupo.addEventListener("toggle", atualizarRotuloExpandir);
+        if (s) {
+          var tituloSessao = el("p", "acervo-sessao-titulo");
+          tituloSessao.appendChild(document.createTextNode(s.titulo + " · "));
+          var linkTituloSessao = linkSessao(s, "Ver a sessão →");
+          linkTituloSessao.setAttribute("aria-label", "Ver a sessão " + s.titulo);
+          tituloSessao.appendChild(linkTituloSessao);
+          blocoGrupo.appendChild(tituloSessao);
+        }
         linhaAtual = el("div", "acervo-linha");
         linhaAtual.setAttribute("data-grupo", grupo);
         blocoGrupo.appendChild(linhaAtual);
@@ -498,11 +535,7 @@
         art.appendChild(th);
       }
       art.appendChild(el("span", "tipo", "Edição " + item.edicao + " · " + (TIPOS[item.tipo] || item.tipo)));
-      if (s) {
-        var ps = el("span", "item-painel");
-        ps.appendChild(linkSessao(s, [s.dia.replace(/ · .*/, ""), s.titulo].join(" · ")));
-        art.appendChild(ps);
-      } else if (item.painel) {
+      if (!s && item.painel) {
         art.appendChild(el("span", "item-painel", item.painel));
       }
       art.appendChild(el("strong", null, item.titulo));
@@ -626,6 +659,25 @@
   var chipsTipo = document.querySelectorAll(".chip[data-filtro]");
   var chipsEdicao = document.querySelectorAll(".chip[data-edicao]");
   var boxSessao = document.getElementById("filtrosSessao");
+  var filtrosToggle = document.getElementById("acervoFiltrosToggle");
+  var filtrosBox = document.getElementById("acervoFiltros");
+  var filtrosResumo = document.getElementById("acervoFiltrosResumo");
+  var filtrosAtivo = document.getElementById("acervoFiltrosAtivo");
+
+  function fecharFiltrosMobile() {
+    if (!filtrosBox || !filtrosToggle || window.innerWidth > 900) return;
+    var focoDentro = filtrosBox.contains(document.activeElement);
+    filtrosBox.classList.remove("aberto");
+    filtrosToggle.setAttribute("aria-expanded", "false");
+    if (focoDentro) filtrosToggle.focus();
+  }
+
+  if (filtrosToggle && filtrosBox) {
+    filtrosToggle.addEventListener("click", function () {
+      var aberto = filtrosBox.classList.toggle("aberto");
+      filtrosToggle.setAttribute("aria-expanded", aberto ? "true" : "false");
+    });
+  }
 
   function marcar(grupo, chip) {
     grupo.forEach(function (c) { c.setAttribute("aria-pressed", c === chip ? "true" : "false"); });
@@ -633,15 +685,22 @@
 
   function atualizarChipsTipo() {
     var cont = {};
+    var total = 0;
     itensAcervo.forEach(function (item) {
       if (!linkSeguro(item.link)) return;
       if (filtro.edicao === "todas" || String(item.edicao) === filtro.edicao) {
         cont[item.tipo] = (cont[item.tipo] || 0) + 1;
+        total++;
       }
     });
     chipsTipo.forEach(function (chip) {
       var t = chip.getAttribute("data-filtro");
-      if (t === "todos") return;
+      var alvo = chip.querySelector("[data-conta-tipo]");
+      if (t === "todos") {
+        if (alvo) alvo.textContent = String(total);
+        return;
+      }
+      if (alvo) alvo.textContent = String(cont[t] || 0);
       chip.style.display = (cont[t] || 0) > 0 ? "" : "none";
     });
     if (filtro.tipo !== "todos" && !(cont[filtro.tipo] > 0)) {
@@ -709,6 +768,29 @@
 
   var contagemAcervo = document.getElementById("acervoContagem");
   var limparAcervo = document.getElementById("acervoLimpar");
+  var expandirAcervo = document.getElementById("acervoExpandir");
+
+  function blocosVisiveis() {
+    return Array.prototype.slice.call(document.querySelectorAll("#acervoGrid .acervo-bloco")).filter(function (b) {
+      return !b.hidden;
+    });
+  }
+
+  function atualizarRotuloExpandir() {
+    if (!expandirAcervo) return;
+    var blocos = blocosVisiveis();
+    var todosAbertos = blocos.length > 0 && blocos.every(function (b) { return b.open; });
+    expandirAcervo.textContent = todosAbertos ? "Recolher tudo" : "Expandir tudo";
+  }
+
+  if (expandirAcervo) {
+    expandirAcervo.addEventListener("click", function () {
+      var blocos = blocosVisiveis();
+      var todosAbertos = blocos.length > 0 && blocos.every(function (b) { return b.open; });
+      blocos.forEach(function (b) { b.open = !todosAbertos; });
+      atualizarRotuloExpandir();
+    });
+  }
 
   function atualizarContagem(n) {
     if (contagemAcervo) {
@@ -723,9 +805,11 @@
   }
 
   function aplicarFiltros() {
+    var ativo = !!(filtro.busca || filtro.sessao || filtro.tipo !== "todos" || filtro.edicao !== "2026");
     var termo = normaliza(filtro.busca);
     var visiveis = 0;
     var publicados = 0;
+    var ultimoVisivel = null;
     document.querySelectorAll("#acervoGrid .item").forEach(function (item) {
       var ok = (filtro.tipo === "todos" || item.getAttribute("data-tipo") === filtro.tipo) &&
                (filtro.edicao === "todas" || item.getAttribute("data-edicao") === filtro.edicao) &&
@@ -746,7 +830,13 @@
           if (item.style.display !== "none") visiveisNoBloco.push(item);
         });
       }
+      var conta = bloco.querySelector(".acervo-grupo-meta b");
+      var unidade = bloco.querySelector(".acervo-grupo-unidade");
+      if (conta) conta.textContent = String(visiveisNoBloco.length);
+      if (unidade) unidade.textContent = visiveisNoBloco.length === 1 ? " material" : " materiais";
       bloco.hidden = visiveisNoBloco.length === 0;
+      bloco.open = !bloco.hidden && ativo;
+      if (!bloco.hidden) ultimoVisivel = bloco;
       if (linha) {
         var colunas = visiveisNoBloco.length === 1 ? 1 :
           (visiveisNoBloco.length === 2 || visiveisNoBloco.length === 4) ? 2 : 3;
@@ -760,6 +850,22 @@
         }
       }
     });
+    document.querySelectorAll("#acervoGrid .acervo-bloco").forEach(function (b) {
+      b.classList.remove("ultimo-bloco");
+    });
+    if (ultimoVisivel) ultimoVisivel.classList.add("ultimo-bloco");
+    document.querySelectorAll("#acervoGrid .acervo-dia-divisor").forEach(function (divisor) {
+      var proximo = divisor.nextElementSibling;
+      var temVisivel = false;
+      while (proximo && !proximo.classList.contains("acervo-dia-divisor")) {
+        if (proximo.classList.contains("acervo-bloco") && !proximo.hidden) {
+          temVisivel = true;
+          break;
+        }
+        proximo = proximo.nextElementSibling;
+      }
+      divisor.hidden = !temVisivel;
+    });
     if (vazio) vazio.hidden = visiveis > 0;
     document.querySelectorAll(".chip-sessao").forEach(function (c) {
       c.setAttribute("aria-pressed", c.getAttribute("data-sessao") === (filtro.sessao || "") ? "true" : "false");
@@ -767,12 +873,22 @@
     var selectSessaoAtual = document.getElementById("filtroSessaoSelect");
     if (selectSessaoAtual) selectSessaoAtual.value = filtro.sessao;
     atualizarContagem(publicados);
+    if (filtrosAtivo) {
+      var nomeAtivo = "";
+      if (filtro.tipo !== "todos") nomeAtivo = TIPOS[filtro.tipo] || filtro.tipo;
+      else if (filtro.sessao && sessoes[filtro.sessao]) nomeAtivo = rotuloCurtoSessao(sessoes[filtro.sessao]);
+      filtrosAtivo.textContent = nomeAtivo ? " · " + nomeAtivo : "";
+    }
+    if (expandirAcervo) expandirAcervo.hidden = visiveis === 0;
+    atualizarRotuloExpandir();
+    fecharFiltrosMobile();
   }
 
   function escolherEdicao(valor) {
     chipsEdicao.forEach(function (c) { if (c.getAttribute("data-edicao") === valor) marcar(chipsEdicao, c); });
     filtro.edicao = valor;
     filtro.sessao = "";
+    if (filtrosResumo) filtrosResumo.textContent = valor === "todas" ? "todas" : valor;
     atualizarChipsTipo();
     construirChipsSessao();
     aplicarFiltros();

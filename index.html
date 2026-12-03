@@ -33,7 +33,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=20261203i">
 
 <style id="estilos-novo-rodape">
 
@@ -237,9 +237,10 @@ footer .inner {
     <a class="topbar-acervo" href="#acervo">Acervo</a>
     <button class="toggle" id="menuToggle" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav class="menu" id="menu" aria-label="Navegação principal">
-      <a href="#acervo" class="nav-inscricao">Acervo de materiais</a>
+      <a href="#acervo" class="nav-inscricao">Acervo</a>
+      <a href="fotos.html" class="nav-fotos">Fotos</a>
       <a href="#desafio">01. O Desafio</a>
-      <a href="#faces">02. Adaptação e Mitigação</a>
+      <a href="#faces">02. Adaptação</a>
       <a href="#goiania">03. E Goiânia?</a>
       <a href="#programacao">04. Programação</a>
       <a href="#convidados">05. Participantes</a>
@@ -262,6 +263,7 @@ footer .inner {
       <div class="hero-left">
         <img class="logo-gr" src="assets/logo/lettering.svg" alt="Logo colorido Goiânia Resiliente">
         <p class="hero-sub">Goiânia Resiliente — enfrentando as mudanças climáticas nas áreas urbanas</p>
+        <a class="hero-cert-mobile" href="https://drive.google.com/drive/folders/1ObaJmPicl-ZH7uSzS3S2mAwXQlM6AKw2" target="_blank" rel="noopener noreferrer">Certificados ↗</a>
       </div>
       <div class="hero-right">
         <p class="kicker">2ª edição · Simpósio e debate público</p>
@@ -271,23 +273,14 @@ footer .inner {
           <div class="hero-botoes">
             <a class="btn" href="#acervo">Ver o acervo completo ↓</a>
             <a class="btn btn-sec" href="#programacao">Ver a programação ↓</a>
+            <a class="btn btn-certificados" href="https://drive.google.com/drive/folders/1ObaJmPicl-ZH7uSzS3S2mAwXQlM6AKw2" target="_blank" rel="noopener noreferrer">Certificados · procure seu nome ↗</a>
           </div>
           <p class="hero-relatorio"><a href="materiais/2026/relatorio-para-discussao-2026.pdf" target="_blank" rel="noopener noreferrer">Abrir relatório para discussão (PDF) ↗</a></p>
+          <p class="hero-meta">25 e 26 de novembro de 2026 · Goiânia/GO</p>
         </div>
       </div>
     </div>
-    <div class="info-strip">
-      <div>
-        <span class="label">Data do evento</span>
-        <strong>25 e 26 nov</strong>
-      </div>
-      <div>
-        <span class="label">Local presencial</span>
-        <strong>Auditório da Escola Superior de Advocacia</strong>
-        <p>ESA–OAB/GO · R. 101, 123 – Setor Sul, Goiânia/GO</p>
-      </div>
-    </div>
-        <figure class="hero-photo">
+    <figure class="hero-photo">
       <img src="assets/img/hero-calor-pexels.jpg" alt="A cidade que já sente o novo clima — calor extremo e horizonte urbano" loading="eager">
       <figcaption>A cidade que já sente o novo clima · Foto: <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a></figcaption>
     </figure>
@@ -883,10 +876,29 @@ footer .inner {
         <h2>Acervo.</h2>
       </div>
     </div>
+    <a class="acervo-fotos-atalho" href="fotos.html">
+      <span class="label">Registro fotográfico</span>
+      <strong>Fotos do simpósio · 391</strong>
+      <span class="acervo-fotos-atalho-cta">Abrir a galeria →</span>
+    </a>
     <div class="acervo-topo">
-      <p class="acervo-intro">Resumos, transcrições, slides e gravações do simpósio, organizados por edição e sessão.</p>
+      <p class="acervo-intro">Materiais do simpósio, organizados por edição e sessão.</p>
       <div class="acervo-busca">
         <input id="acervoBusca" type="search" placeholder="Buscar por título, tema ou sessão" aria-label="Buscar no acervo" autocomplete="off">
+      </div>
+    </div>
+    <button type="button" class="acervo-filtros-toggle" id="acervoFiltrosToggle" aria-expanded="false" aria-controls="acervoFiltros"><span class="acervo-filtros-toggle-texto">Filtrar · <span id="acervoFiltrosResumo">2026</span><span id="acervoFiltrosAtivo"></span></span></button>
+    <div class="acervo-filtros" id="acervoFiltros">
+    <div class="filtros filtros-tipo" role="group" aria-label="Navegar por tipo de material">
+      <span class="filtro-rotulo">Tipo</span>
+      <div class="filtro-chips">
+        <button class="chip" data-filtro="todos" aria-pressed="true">Todos <span class="chip-conta" data-conta-tipo="todos"></span></button>
+        <button class="chip" data-filtro="resumos" aria-pressed="false">Resumos <span class="chip-conta" data-conta-tipo="resumos"></span></button>
+        <button class="chip" data-filtro="videos" aria-pressed="false">Vídeos <span class="chip-conta" data-conta-tipo="videos"></span></button>
+        <button class="chip" data-filtro="transcricoes" aria-pressed="false">Transcrições <span class="chip-conta" data-conta-tipo="transcricoes"></span></button>
+        <button class="chip" data-filtro="apresentacoes" aria-pressed="false">Apresentações <span class="chip-conta" data-conta-tipo="apresentacoes"></span></button>
+        <button class="chip" data-filtro="relatorios" aria-pressed="false">Relatórios <span class="chip-conta" data-conta-tipo="relatorios"></span></button>
+        <button class="chip" data-filtro="artigos" aria-pressed="false">Artigos <span class="chip-conta" data-conta-tipo="artigos"></span></button>
       </div>
     </div>
     <div class="filtros filtros-edicao" role="group" aria-label="Filtrar por edição">
@@ -902,22 +914,13 @@ footer .inner {
       <select id="filtroSessaoSelect" class="filtro-select-mobile" aria-label="Filtrar por sessão"></select>
       <div class="filtro-chips" id="filtrosSessao"></div>
     </div>
-    <div class="filtros filtros-tipo" role="group" aria-label="Filtrar por tipo de material">
-      <span class="filtro-rotulo">Tipo</span>
-      <div class="filtro-chips">
-        <button class="chip" data-filtro="todos" aria-pressed="true">Todos</button>
-        <button class="chip" data-filtro="resumos" aria-pressed="false">Resumos</button>
-        <button class="chip" data-filtro="fotos" aria-pressed="false">Fotos</button>
-        <button class="chip" data-filtro="videos" aria-pressed="false">Vídeos</button>
-        <button class="chip" data-filtro="transcricoes" aria-pressed="false">Transcrições</button>
-        <button class="chip" data-filtro="apresentacoes" aria-pressed="false">Apresentações</button>
-        <button class="chip" data-filtro="relatorios" aria-pressed="false">Relatórios</button>
-        <button class="chip" data-filtro="artigos" aria-pressed="false">Artigos</button>
-      </div>
     </div>
     <div class="acervo-resultados">
       <p class="acervo-contagem" id="acervoContagem" aria-live="polite"></p>
-      <button type="button" id="acervoLimpar" hidden>Limpar filtros</button>
+      <div class="acervo-acoes">
+        <button type="button" id="acervoExpandir">Expandir tudo</button>
+        <button type="button" id="acervoLimpar" hidden>Limpar filtros</button>
+      </div>
     </div>
     <div class="acervo-grid" id="acervoGrid">
       <noscript><p class="acervo-vazio">Ative o JavaScript do navegador para ver o acervo.</p></noscript>
@@ -938,14 +941,10 @@ footer .inner {
         <p class="desc">Enfrentando as mudanças climáticas nas áreas urbanas: da atmosfera à vulnerabilidade social. 25 e 26 de novembro, Goiânia/GO.</p>
       </div>
       <div>
-        <div class="foot-local-box">
-          <span class="label">Local do evento</span>
-          <strong>Auditório da Escola Superior de Advocacia (ESA–OAB/GO)</strong>
-          <p>Rua 101, nº 123 – Setor Sul, Goiânia/GO</p>
-        </div>
+        <p class="foot-local-mini"><span class="label">Local do evento</span> ESA–OAB/GO · Setor Sul, Goiânia</p>
         <div class="foot-meta-links">
           <p class="label" style="font-size:13px; font-weight:800;">goianiaresiliente.com</p>
-          <a class="btn-inscricao-mini" href="https://forms.gle/T5ER9YtRAucus4YP8" target="_blank" rel="noopener noreferrer">Inscrição gratuita ↗</a>
+          <a class="btn-inscricao-mini" href="https://drive.google.com/drive/folders/1ObaJmPicl-ZH7uSzS3S2mAwXQlM6AKw2" target="_blank" rel="noopener noreferrer">Ver certificados ↗</a>
         </div>
       </div>
     </div>
@@ -998,7 +997,7 @@ footer .inner {
   <script src="dados/convidados.js" defer></script>
   <script src="dados/sessoes.js" defer></script>
   <script src="dados/acervo.js" defer></script>
-  <script src="js/main.js" defer></script>
+  <script src="js/main.js?v=20261203i" defer></script>
 
 </body>
 </html>

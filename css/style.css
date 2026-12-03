@@ -62,6 +62,7 @@ nav.menu a {
   border-left: var(--borda); text-decoration: none;
   font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em;
   transition: background-color .15s ease-out;
+  white-space: nowrap;
 }
 nav.menu a:hover { background: var(--branco); }
 nav.menu a:focus-visible, .btn:focus-visible, summary:focus-visible, .tab:focus-visible, .chip:focus-visible { outline: 3px solid var(--azul); outline-offset: -3px; }
@@ -307,7 +308,7 @@ details.expla .expla-body { padding: 0 40px 28px; display: flex; flex-direction:
 @media (max-width: 700px) { .equipe-grid { grid-template-columns: 1fr; } .equipe { padding: 28px 20px; } }
 
 /* ============ ACERVO ============ */
-.acervo { background: var(--amarelo); }
+.acervo { background: var(--amarelo); scroll-margin-top: 70px; }
 .filtros { display: grid; grid-template-columns: 96px 1fr; border-bottom: var(--borda-grossa); background: var(--branco); }
 .filtro-chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 14px; }
 .chip {
@@ -514,6 +515,22 @@ nav.menu a.nav-inscricao {
   color: var(--amarelo);
 }
 nav.menu a.nav-inscricao:hover {
+  background: var(--branco);
+  color: var(--preto);
+}
+nav.menu a.nav-fotos {
+  background: var(--azul);
+  color: var(--branco);
+}
+nav.menu a.nav-fotos:hover {
+  background: var(--branco);
+  color: var(--preto);
+}
+nav.menu a.nav-certificados {
+  background: var(--verde);
+  color: var(--branco);
+}
+nav.menu a.nav-certificados:hover {
   background: var(--branco);
   color: var(--preto);
 }
@@ -1141,4 +1158,346 @@ a.conv-link.pessoa-perfil {
   .trans-body strong { font-size: 22px; }
   .trans-play { width: 54px; height: 54px; }
   .trans-nota { padding: 14px 20px 20px; }
+}
+
+/* =====================================================================
+   MATERIAIS PÓS-EVENTO · ACESSO RÁPIDO
+   ===================================================================== */
+.pos-evento {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  background: var(--preto); color: var(--branco);
+  border-bottom: var(--borda-grossa);
+}
+.pos-evento-item {
+  display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+  min-height: 132px; padding: 18px 20px;
+  border-right: 2px solid var(--branco);
+  color: var(--branco); text-decoration: none;
+  transition: background-color .15s ease-out, color .15s ease-out;
+}
+.pos-evento-item:last-child { border-right: 0; }
+.pos-evento-item .label { color: var(--amarelo); font-size: 10px; }
+.pos-evento-item strong { font-size: 20px; font-weight: 800; text-transform: uppercase; line-height: 1.05; }
+.pos-evento-seta { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: var(--cinza); }
+.pos-evento-item:hover { background: var(--amarelo); color: var(--preto); }
+.pos-evento-item:hover .label,
+.pos-evento-item:hover .pos-evento-seta { color: var(--preto); }
+.pos-evento-item:focus-visible { outline: 3px solid var(--azul); outline-offset: -3px; }
+.pos-fotos { background: var(--azul); }
+.pos-fotos .label, .pos-fotos .pos-evento-seta { color: var(--amarelo); }
+.pos-certificados { background: var(--verde); }
+.pos-certificados .label, .pos-certificados .pos-evento-seta { color: var(--amarelo); }
+@media (max-width: 900px) {
+  .pos-evento { grid-template-columns: repeat(2, 1fr); }
+  .pos-evento-item { min-height: 116px; border-bottom: 2px solid var(--branco); }
+  .pos-evento-item:nth-child(2n) { border-right: 0; }
+  .pos-evento-item:nth-child(n+3) { border-bottom: 0; }
+}
+@media (max-width: 500px) {
+  .pos-evento-item { min-height: 108px; padding: 14px; }
+  .pos-evento-item strong { font-size: 16px; }
+  .pos-evento-seta { font-size: 10px; }
+}
+
+/* =====================================================================
+   ACERVO · FOTOS EM DESTAQUE
+   ===================================================================== */
+.acervo-fotos {
+  position: relative; display: block; overflow: hidden;
+  height: 280px; background: var(--preto); color: var(--branco);
+  border-bottom: var(--borda-grossa); text-decoration: none;
+}
+.acervo-fotos-mosaico {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px;
+  height: 100%; background: var(--preto);
+}
+.acervo-fotos-mosaico img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: opacity .2s ease-out;
+}
+.acervo-fotos-texto {
+  position: absolute; left: 0; top: 0; bottom: 0; width: 50%;
+  display: flex; flex-direction: column; justify-content: center; gap: 6px;
+  padding: clamp(20px, 3vw, 30px);
+  background: rgba(0, 0, 0, .88); border-right: var(--borda-grossa);
+}
+.acervo-fotos-texto .label { color: var(--amarelo); }
+.acervo-fotos-texto strong {
+  font-size: clamp(26px, 2.8vw, 40px); font-weight: 800;
+  text-transform: uppercase; line-height: .95;
+}
+.acervo-fotos-texto > span:not(.label):not(.acervo-fotos-cta) { font-size: 15px; }
+.acervo-fotos-cta {
+  align-self: flex-start; margin-top: 6px; padding: 8px 12px;
+  background: var(--amarelo); color: var(--preto); border: var(--borda);
+  font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .03em;
+}
+.acervo-fotos:hover .acervo-fotos-cta { background: var(--branco); }
+.acervo-fotos:hover .acervo-fotos-mosaico img { opacity: .85; }
+.acervo-fotos:focus-visible { outline: 3px solid var(--azul); outline-offset: -3px; }
+@media (max-width: 700px) {
+  .acervo-fotos { height: auto; display: flex; flex-direction: column; }
+  .acervo-fotos-mosaico { grid-template-columns: repeat(2, 1fr); height: auto; }
+  .acervo-fotos-mosaico img { aspect-ratio: 3 / 2; height: auto; }
+  .acervo-fotos-texto {
+    order: -1; position: static; width: auto; border-right: 0; border-top: 0;
+    border-bottom: var(--borda-grossa); background: var(--preto); padding: 18px;
+  }
+  .acervo-fotos-texto strong { font-size: 28px; }
+}
+
+/* =====================================================================
+   ACERVO · TIPOS, GRUPOS RECOLHÍVEIS E AÇÕES
+   ===================================================================== */
+.chip-conta { font-size: 10px; font-weight: 800; opacity: .65; margin-left: 4px; }
+.chip[aria-pressed="true"] .chip-conta { opacity: 1; }
+
+.acervo-grupo {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center;
+  gap: 8px 12px;
+  margin: 0; padding: 14px 24px; cursor: pointer; list-style: none;
+  background: var(--amarelo); border-bottom: 0;
+  font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em;
+}
+.acervo-grupo::-webkit-details-marker { display: none; }
+.acervo-grupo:hover { background: var(--branco); }
+.acervo-grupo:focus-visible { outline: 3px solid var(--azul); outline-offset: -3px; }
+.acervo-grupo-nome { flex: 1 1 auto; min-width: 0; }
+.acervo-grupo-meta {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 11px; font-weight: 700; white-space: nowrap;
+}
+.acervo-grupo-meta b { font-size: 13px; }
+.acervo-seta { width: 18px; text-align: center; font-size: 18px; font-weight: 800; line-height: 1; }
+.acervo-seta::before { content: "+"; }
+.acervo-bloco[open] .acervo-seta::before { content: "−"; }
+.acervo-bloco[open] .acervo-grupo { border-bottom: var(--borda); }
+.acervo-sessao-titulo {
+  margin: 0; padding: 14px 24px; background: var(--branco);
+  border-bottom: var(--borda); font-size: 13px; font-weight: 700; line-height: 1.45;
+}
+.acervo-dia-divisor {
+  padding: 9px 24px; background: var(--preto); color: var(--amarelo);
+  border-bottom: var(--borda-grossa);
+  font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em;
+}
+.acervo-dia-divisor[hidden] { display: none; }
+
+.acervo-resultados { flex-wrap: wrap; }
+.acervo-acoes { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+#acervoExpandir {
+  font: inherit; font-weight: 800; font-size: 11px; text-transform: uppercase; letter-spacing: .03em;
+  padding: 8px 12px; border: var(--borda); background: var(--branco); color: var(--preto); cursor: pointer;
+}
+#acervoExpandir:hover { background: var(--preto); color: var(--amarelo); }
+
+.item[data-tipo="fotos"] { --tipo-cor: var(--azul); }
+.item[data-tipo="resumos"] { --tipo-cor: var(--amarelo); }
+.item[data-tipo="videos"] { --tipo-cor: var(--vermelho); }
+.item[data-tipo="transcricoes"] { --tipo-cor: var(--verde); }
+.item[data-tipo="apresentacoes"] { --tipo-cor: var(--magenta); }
+.item[data-tipo="relatorios"] { --tipo-cor: var(--rosa); }
+.item[data-tipo="artigos"] { --tipo-cor: var(--cinza); }
+.item .tipo::before {
+  content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 6px;
+  background: var(--tipo-cor, var(--cinza)); border: 1px solid var(--preto); vertical-align: 0;
+}
+
+/* Certificados: texto preto sobre o verde (contraste) */
+.pos-certificados { color: var(--preto); }
+.pos-certificados .label, .pos-certificados .pos-evento-seta { color: var(--preto); }
+nav.menu a.nav-certificados { color: var(--preto); }
+
+/* Faixa de cor por dia nos grupos do acervo */
+.acervo-bloco[data-grupo^="d1-"] .acervo-grupo { border-left: 8px solid var(--azul); }
+.acervo-bloco[data-grupo^="d2-"] .acervo-grupo { border-left: 8px solid var(--verde); }
+.acervo-bloco[data-grupo^="edicao-"] .acervo-grupo { border-left: 8px solid var(--preto); }
+
+/* Foco visível em superfícies coloridas e filtros */
+.filtros .chip:focus-visible {
+  outline: 3px solid var(--azul); outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--branco);
+}
+.filtros .chip[aria-pressed="true"]:focus-visible {
+  outline-color: var(--branco);
+  box-shadow: 0 0 0 5px var(--preto);
+}
+.pos-fotos:focus-visible, .pos-certificados:focus-visible,
+.acervo-fotos:focus-visible {
+  outline: 3px solid var(--branco); outline-offset: -3px;
+  box-shadow: inset 0 0 0 6px var(--preto);
+}
+nav.menu a.nav-inscricao:focus-visible,
+nav.menu a.nav-fotos:focus-visible,
+nav.menu a.nav-certificados:focus-visible {
+  outline: 3px solid var(--branco); outline-offset: -3px;
+  box-shadow: inset 0 0 0 6px var(--preto);
+}
+.toggle:focus-visible { outline: 3px solid var(--azul); outline-offset: -3px; }
+
+@media (max-width: 1080px) {
+  nav.menu a.nav-inscricao { display: none; }
+}
+
+#acervoExpandir:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
+
+/* =====================================================================
+   HOME PÓS-EVENTO · CERTIFICADOS E FOTOS SEM SLAB
+   ===================================================================== */
+.hero-botoes .btn-certificados {
+  grid-column: 1 / -1; background: var(--verde); color: var(--preto);
+}
+.hero-botoes .btn-certificados:hover { background: var(--branco); color: var(--preto); }
+.hero-meta {
+  width: 100%; margin: 14px 0 0; padding-top: 12px; border-top: var(--borda);
+  font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
+}
+
+.acervo-fotos-atalho {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center;
+  gap: 6px 20px; padding: 14px 24px;
+  background: var(--azul); color: var(--branco);
+  border-bottom: var(--borda-grossa); text-decoration: none;
+}
+.acervo-fotos-atalho .label { color: var(--amarelo); font-size: 10px; }
+.acervo-fotos-atalho strong {
+  font-size: 20px; font-weight: 800; text-transform: uppercase; line-height: 1.05;
+}
+.acervo-fotos-atalho-cta {
+  font-size: 12px; font-weight: 800; text-transform: uppercase;
+  color: var(--amarelo); white-space: nowrap;
+}
+.acervo-fotos-atalho:hover { background: var(--preto); color: var(--amarelo); }
+.acervo-fotos-atalho:hover .label,
+.acervo-fotos-atalho:hover .acervo-fotos-atalho-cta { color: var(--amarelo); }
+.acervo-fotos-atalho:focus-visible {
+  outline: 3px solid var(--branco); outline-offset: -3px;
+  box-shadow: inset 0 0 0 6px var(--preto);
+}
+@media (max-width: 700px) {
+  .acervo-fotos-atalho { grid-template-columns: minmax(0, 1fr) auto; padding: 12px 18px; }
+  .acervo-fotos-atalho .label { grid-column: 1 / -1; }
+  .acervo-fotos-atalho strong { font-size: 17px; min-width: 0; overflow-wrap: anywhere; }
+  .acervo-fotos-atalho-cta { font-size: 12px; white-space: nowrap; }
+}
+
+/* Linhas e tipografia do acervo: 3 px nas divisórias, 2 px dentro */
+.acervo-resultados { border-bottom: var(--borda-grossa); }
+.acervo-bloco[open] .acervo-grupo { border-bottom: var(--borda-grossa); }
+.acervo-dia-divisor { font-size: 12px; }
+
+.foot-local-mini { margin: 0 0 14px; font-size: 13px; font-weight: 700; }
+.foot-local-mini .label { display: block; margin-bottom: 4px; }
+
+/* =====================================================================
+   REVISÃO ASTRA · AJUSTES FINAIS
+   ===================================================================== */
+.hero-cert-mobile { display: none; }
+@media (max-width: 700px) {
+  .hero-cert-mobile {
+    display: inline-flex; align-items: center; margin-top: 16px;
+    padding: 10px 14px; border: var(--borda);
+    background: var(--amarelo); color: var(--preto);
+    font-size: 12px; font-weight: 800; text-transform: uppercase;
+    letter-spacing: .03em; text-decoration: none;
+  }
+  .hero-cert-mobile:hover { background: var(--preto); color: var(--amarelo); }
+  .hero-cert-mobile:focus-visible {
+    outline: 3px solid var(--branco); outline-offset: 3px;
+    box-shadow: 0 0 0 5px var(--preto);
+  }
+}
+
+.hero-right .hero-meta { font-size: 13px; }
+
+.hero-botoes .btn:focus-visible {
+  outline: 3px solid var(--branco); outline-offset: 3px;
+  box-shadow: 0 0 0 5px var(--preto);
+}
+.btn-inscricao-mini:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
+
+.acervo-filtros-toggle { display: none; }
+@media (max-width: 900px) {
+  .acervo-filtros-toggle {
+    display: flex; align-items: center; justify-content: space-between;
+    width: 100%; min-height: 48px; padding: 12px 18px;
+    border: 0; border-bottom: var(--borda-grossa);
+    background: var(--branco); color: var(--preto);
+    font: inherit; font-size: 12px; font-weight: 800;
+    text-transform: uppercase; letter-spacing: .04em; cursor: pointer;
+  }
+  .acervo-filtros-toggle::after { content: "+"; font-size: 18px; line-height: 1; }
+  .acervo-filtros-toggle[aria-expanded="true"]::after { content: "−"; }
+  .acervo-filtros-toggle:focus-visible { outline: 3px solid var(--azul); outline-offset: -3px; }
+  .acervo-filtros { display: none; }
+  .acervo-filtros.aberto { display: block; }
+}
+
+.acervo-bloco.ultimo-bloco { border-bottom: 0; }
+
+.acervo-sessao-titulo a {
+  font-weight: 800; text-underline-offset: 3px; text-decoration-thickness: 2px;
+  white-space: nowrap;
+}
+
+@media (min-width: 1321px) {
+  nav.menu a { font-size: 12.5px; padding: 0 16px; }
+}
+
+@media (max-width: 800px) {
+  .foot-logos-items {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 12px; align-items: center; justify-items: center; width: 100%;
+  }
+  .foot-logo-link { display: flex; align-items: center; justify-content: center; width: 100%; }
+  .foot-logos-items img,
+  .foot-logos-items img.logo-amma {
+    height: auto; max-height: 42px; width: auto; max-width: 100%;
+  }
+}
+
+@media (max-width: 800px) {
+  .voltar { padding: 16px 20px; font-size: 11px; gap: 10px; align-items: flex-start; }
+  .voltar a { white-space: nowrap; font-size: 11px; padding: 8px 10px; }
+}
+
+@media (max-width: 800px) {
+  .foot-logos-subgroup .foot-logos-items {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px 12px !important;
+    align-items: center;
+    justify-items: center;
+    width: 100%;
+  }
+  .foot-logos-subgroup .foot-logo-link {
+    display: flex; align-items: center; justify-content: center; width: 100%;
+  }
+  .foot-logos-subgroup .foot-logos-items img,
+  .foot-logos-subgroup .foot-logos-items img.logo-amma {
+    height: auto !important; max-height: 42px !important;
+    width: auto !important; max-width: 100% !important;
+  }
+}
+
+@media (max-width: 800px) {
+  .foot-logos-subgroup.realizadores .foot-logos-items .foot-logo-link:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+.acervo-filtros-toggle-texto { display: inline-flex; align-items: baseline; gap: 4px; }
+
+#acervoVazio { border-bottom: 0; }
+
+@media (max-width: 800px) {
+  .foot-logos-subgroup.realizadores .foot-logos-items .foot-logo-link:nth-child(2) {
+    order: -1; grid-column: 1 / -1;
+  }
+  .foot-logos-subgroup.realizadores .foot-logos-items .foot-logo-link:nth-child(2) img {
+    max-height: 56px !important;
+  }
+  .foot-logos-subgroup.realizadores .foot-logos-items .foot-logo-link:last-child {
+    grid-column: auto;
+  }
 }
