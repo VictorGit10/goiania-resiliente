@@ -381,7 +381,7 @@
       if (/\.md($|[?#])/i.test(url)) return "Baixar transcrição (.md) ↓";
       return "Ler transcrição →";
     }
-    if (item.tipo === "fotos") return "Ver fotos ↗";
+    if (item.tipo === "fotos") return ehExterno(url) ? "Ver fotos ↗" : "Ver fotos →";
     return "Abrir ↗";
   }
   function abrirEmNovaAba(a, url) {

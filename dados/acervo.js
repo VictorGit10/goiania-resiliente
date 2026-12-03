@@ -43,8 +43,8 @@ window.GR_ACERVO = [
   /* ---------- Edição 2026 · materiais gerais ---------- */
   { tipo: "resumos",       edicao: 2026, titulo: "Resumos das sessões" },
   { tipo: "fotos", edicao: 2026, titulo: "Fotos do simpósio",
-    link: "https://drive.google.com/drive/folders/1ZAiJJRArRSyx5bTCcPSVm_ZRzbPegogU",
-    texto: "391 fotos · 217 do Dia 1 e 174 do Dia 2 · álbum completo no Google Drive" },
+    link: "fotos.html",
+    texto: "391 fotos · 217 do Dia 1 e 174 do Dia 2 · navegue pelas miniaturas; originais no Google Drive" },
   { tipo: "videos",        edicao: 2026, titulo: "Vídeos dos painéis" },
   { tipo: "transcricoes",  edicao: 2026, titulo: "Transcrições das atividades" },
   { tipo: "apresentacoes", edicao: 2026, titulo: "Slides das palestras" },
